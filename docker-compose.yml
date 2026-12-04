@@ -1,0 +1,33 @@
+
+
+services:
+
+  web:
+    build: ./app
+    container_name: company-flask
+    ports:
+      - "5000:5000"
+    depends_on:
+      database:
+        condition: service_healthy
+
+  database:
+    image: mysql:8.0
+    container_name: company-database
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: company
+      MYSQL_USER: studentuser
+      MYSQL_PASSWORD: student123
+    volumes:
+      - company_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot123"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  company_data:
+
+
